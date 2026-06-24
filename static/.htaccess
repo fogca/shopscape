@@ -1,0 +1,16 @@
+# Scape teaser — Apache / Xserver static hosting
+
+# Old flat URLs → current (Shopify-parity) structure
+Redirect 301 /company /pages/company/
+Redirect 301 /legal /pages/legal/
+Redirect 301 /privacy /policies/privacy-policy/
+
+# Custom 404 (SvelteKit fallback page)
+ErrorDocument 404 /404.html
+
+# Force HTTPS (enable Xserver's free SSL first). Comment out if not ready.
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+	RewriteCond %{HTTPS} !=on
+	RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+</IfModule>
