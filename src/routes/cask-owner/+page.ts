@@ -1,7 +1,2 @@
-import { redirect } from '@sveltejs/kit';
-
-// Teaser phase: page content is preserved in +page.svelte but not yet public.
-// Temporary (307) redirect so it can be restored later without cached 301s.
-export function load() {
-	throw redirect(307, '/');
-}
+// Cask owner page is public in the EC build.
+export const prerender = true;

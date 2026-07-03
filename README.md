@@ -1,30 +1,24 @@
-# Mokuseki
+# shopscape
 
-木積 — ホテルブランドサイト・SvelteKit scaffold
+Scape whisky — EC site (SvelteKit + GSAP + Lenis, adapter-static).
 
-東海エリアの小規模ブティックホテル（3〜4室）のリブランディングに伴うWebプロジェクト。
-民泊からホテルへの転換にあたり、ブランドサイト・ダイレクト予約導線を構築する。
+株式会社都城クラフト蒸留所「scape」のECサイト開発リポジトリ。
 
 ## Stack
 
 - SvelteKit 2.x + Svelte 5 (Runes mode)
-- TypeScript
-- Vite
-- Cloudflare Pages (`@sveltejs/adapter-cloudflare`)
-- PWA (`@vite-pwa/sveltekit`)
+- TypeScript / Vite
 - GSAP + Lenis
+- `@sveltejs/adapter-static`（静的書き出し）
 
 ## Dev
 
-```bash
+```sh
 npm install
 npm run dev
 ```
 
-## Deploy target
+## Docs
 
-Cloudflare Pages
-
-## Status
-
-Scaffold only — brand design and content integration pending.
+- `docs/cask-owner-research.md` — カスクオーナー制度リサーチ
+- `docs/cask-owner-pdf.html` / `docs/letterhead.html` — 配布資料ソース（Chrome headless で PDF 化）

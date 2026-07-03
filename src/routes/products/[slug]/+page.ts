@@ -1,13 +1,16 @@
-import { redirect } from '@sveltejs/kit';
-import { products } from '$lib/data/products';
+import { error } from '@sveltejs/kit';
+import { products, getProduct } from '$lib/data/products';
 
-// Prerender the known slugs so each emits a static redirect file.
+export const prerender = true;
+
+// Prerender every known product slug.
 export function entries() {
 	return products.map((p) => ({ slug: p.slug }));
 }
 
-// Teaser phase: product pages are preserved in +page.svelte but not yet public.
-// Temporary (307) redirect so they can be restored later without cached 301s.
-export function load() {
-	throw redirect(307, '/');
+export function load({ params }) {
+	const product = getProduct(params.slug);
+	if (!product) throw error(404, 'Product not found');
+	const related = products.filter((p) => p.slug !== params.slug);
+	return { product, related };
 }

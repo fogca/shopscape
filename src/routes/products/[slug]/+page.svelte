@@ -1,11 +1,23 @@
 <script lang="ts">
+	import { goto } from '$app/navigation';
 	import HeroProductCard from '$lib/components/HeroProductCard.svelte';
+	import { addToCart, openCart } from '$lib/stores/cart.svelte';
 
 	let { data } = $props();
 	const product = $derived(data.product);
 	const related = $derived(data.related);
 
 	const yen = (n: number) => new Intl.NumberFormat('ja-JP').format(n);
+
+	function handleAddToCart() {
+		addToCart(product);
+		openCart();
+	}
+
+	function handleBuyNow() {
+		addToCart(product);
+		goto('/checkout');
+	}
 </script>
 
 <svelte:head>
@@ -29,11 +41,11 @@
 
 		<!-- 2 CTA buttons right under price -->
 		<div class="info-cta">
-			<button type="button" class="btn-cart">
+			<button type="button" class="btn-cart" onclick={handleAddToCart}>
 				<span>Add to cart</span>
 			</button>
 
-			<button type="button" class="btn-buy">
+			<button type="button" class="btn-buy" onclick={handleBuyNow}>
 				<span>Buy it now</span>
 				<span class="arrow">→</span>
 			</button>
@@ -205,10 +217,14 @@
 		font-family: var(--font-en);
 		font-weight: 500;
 		font-size: 13px;
-		padding: 18px 32px;
+		padding: 17px 32px;
 		cursor: pointer;
-		border: 1px solid var(--c-text);
-		transition: background var(--duration-default) ease, color var(--duration-default) ease;
+		border: 1px solid var(--c-accent);
+		border-radius: 999px;
+		transition:
+			background var(--duration-default) ease,
+			color var(--duration-default) ease,
+			border-color var(--duration-default) ease;
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
@@ -217,23 +233,25 @@
 		width: 100%;
 	}
 
+	/* Primary — brand accent */
 	.btn-cart {
-		background: var(--c-text);
+		background: var(--c-accent);
 		color: var(--c-white);
 	}
 
 	.btn-cart:hover {
-		background: var(--c-accent);
-		border-color: var(--c-accent);
+		background: var(--c-text);
+		border-color: var(--c-text);
 	}
 
+	/* Secondary — outline */
 	.btn-buy {
 		background: transparent;
-		color: var(--c-text);
+		color: var(--c-accent);
 	}
 
 	.btn-buy:hover {
-		background: var(--c-text);
+		background: var(--c-accent);
 		color: var(--c-white);
 	}
 

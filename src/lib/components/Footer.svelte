@@ -47,7 +47,7 @@
 
 <style>
 	.footer {
-		background: var(--c-dark);
+		background: var(--c-cocoa);
 		color: var(--c-white);
 		padding: 80px 0 var(--sp-5);
 		/* Full-bleed — cancel the horizontal padding applied on <main> */

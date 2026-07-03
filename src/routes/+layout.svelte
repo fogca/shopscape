@@ -8,6 +8,7 @@
 	import { ScrollTrigger } from 'gsap/ScrollTrigger';
 	import { setLenis, getLenis } from '$lib/scroll';
 	import Header from '$lib/components/Header.svelte';
+	import CartDrawer from '$lib/components/CartDrawer.svelte';
 
 	let { children } = $props();
 
@@ -24,9 +25,11 @@
 	const pageDescription = $derived(page.data.description ?? DESCRIPTION);
 	const canonical = $derived(`${SITE_URL}${page.url.pathname}`);
 
-	// Teaser-phase bottom bar — shared on every page. /full has its own full
-	// Footer (the future site footer), so the minimal bar is skipped there.
-	const showFoot = $derived(page.url.pathname !== '/full/');
+	// Teaser-phase bottom bar — shared on every page. The top page and /full
+	// render the full Footer themselves, and checkout is a focused flow, so
+	// the minimal bar is skipped there.
+	const NO_FOOT = ['/', '/full/', '/checkout/'];
+	const showFoot = $derived(!NO_FOOT.includes(page.url.pathname));
 
 	afterNavigate(() => {
 		// Always land at the top on every navigation — including browser
@@ -102,6 +105,7 @@
 </svelte:head>
 
 <Header />
+<CartDrawer />
 
 <main>
 	{@render children()}

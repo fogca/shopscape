@@ -2,6 +2,7 @@
 	import { browser } from '$app/environment';
 	import { page } from '$app/state';
 	import Wordmark from './Wordmark.svelte';
+	import { openCart, cartCount } from '$lib/stores/cart.svelte';
 
 	// Teaser build: minimal header — wordmark only, revealed after the hero.
 	// Nav / cart return when the full site is implemented (see /full).
@@ -33,6 +34,10 @@
 	<a href={hasHero ? '#top' : '/'} class="wordmark" aria-label="Scape">
 		<Wordmark />
 	</a>
+
+	<button type="button" class="cart-btn" onclick={openCart} aria-label="Open cart">
+		Cart{#if cartCount() > 0}&nbsp;({cartCount()}){/if}
+	</button>
 </header>
 
 <style>
@@ -68,5 +73,23 @@
 		height: 30px;
 		width: auto;
 		display: block;
+	}
+
+	.cart-btn {
+		appearance: none;
+		background: none;
+		border: none;
+		cursor: pointer;
+		color: inherit;
+		font-family: var(--font-en);
+		font-weight: 500;
+		font-size: 13px;
+		letter-spacing: 0;
+		padding: 0;
+		transition: opacity var(--duration-default) ease;
+	}
+
+	.cart-btn:hover {
+		opacity: 0.65;
 	}
 </style>

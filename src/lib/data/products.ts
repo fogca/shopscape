@@ -36,18 +36,18 @@ export const products: Product[] = [
 		volume: '700ml',
 		cask: 'American Oak (Ex-Bourbon)',
 		maturation: '3 years',
-		farm: 'Shunrai Farm',
+		farm: 'Gunma, Japan',
 		region: 'Gunma',
-		regionJa: '群馬｜春雷農場',
+		regionJa: '群馬県',
 		barley: 'Nijo barley',
 		bottleNo: 'No. 124 / 320',
 		totalBottles: 320,
-		image: '/images/bottle-gm26.jpg',
-		thumbs: ['/images/bottle-gm26.jpg', '/images/landscape-miyazaki.jpg', '/images/distillery-still.jpg'],
+		image: '/images/scape_product.webp',
+		thumbs: ['/images/scape_product.webp', '/images/landscape-miyazaki.jpg', '/images/distillery-still.jpg'],
 		description:
-			'A single-farm release distilled from Nijo barley grown by Shunrai Farm in Gunma. Aged in American oak casks at our Miyazaki distillery, the spirit carries the warmth of the land and the patience of the cooperage.',
+			'Nijo barley grown in Gunma, aged in American oak casks at our Miyazaki distillery. A single-region release that carries the character of the land in a single bottle.',
 		descriptionJa:
-			'群馬県・春雷農場で育てられた二条大麦を、宮崎の蒸留所でアメリカンオーク樽で熟成。土地の個性をそのまま閉じ込めた、シングルファームのリリース。',
+			'群馬県で育てられた二条大麦を、宮崎の蒸留所でアメリカンオーク樽で熟成。土地の個性をそのまま閉じ込めた一本。',
 		tastingNotes: {
 			nose: 'Honey, dried apricot, soft oak spice',
 			palate: 'Vanilla, ripe pear, warm cereal sweetness',
@@ -70,8 +70,8 @@ export const products: Product[] = [
 		barley: 'Nijo barley',
 		bottleNo: 'No. 052 / 280',
 		totalBottles: 280,
-		image: '/images/landscape-miyazaki.jpg',
-		thumbs: ['/images/landscape-miyazaki.jpg', '/images/story-barley.jpg', '/images/gallery-maturation.jpg'],
+		image: '/images/scape_product.webp',
+		thumbs: ['/images/scape_product.webp', '/images/story-barley.jpg', '/images/gallery-maturation.jpg'],
 		description:
 			'Nijo barley grown in the cool climate of northern Hokkaido, aged in Oloroso sherry casks. A deeper, drier expression — slow-matured under crisp winters.',
 		descriptionJa:
